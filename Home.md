@@ -1,3 +1,9 @@
-Welcome to the LAS2peer wiki!
+Welcome to the las2peer Wiki!
 
-All LAS2peer related tutorials and information can be found in the [LAS2peer Template Project's Wiki Page](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki).
+If you are interested in developing a las2peer service, please have a look at the [las2peer Template Project's Wiki Page](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki).
+
+This Wiki contains documentation for core developers. (May be extended in future)
+
+Current topics:
+
+* [[Class Loading|Class-Loading]]
