@@ -53,7 +53,7 @@ Message receiving ends after the timeout is exeeded in all cases.
 
 
 # Service Invocations
-* service agent is choosen ( [read more about it here|Service-Discovery] )
+* service agent is choosen ( [[read more about it here|Service-Discovery]] )
     * request to service's scribe topic (all ServiceAgents listen to their service topic)
     * Node collects results and chooses service agent based on informations sent by service agents (version, load, response time, node fingerprint, ...)
 * message exchange with service agent
