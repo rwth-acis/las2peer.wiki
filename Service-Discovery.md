@@ -30,7 +30,7 @@ These mechanism were too simple to meet the requirements lsited above.
 Topics and Agent Messaging
 --------------------------
 
-This feature was implemented in order to allow efficient broadcasts to services of the same name. [[Read more about it here.|Concept-Overview#Messages]]
+This feature was implemented in order to allow efficient broadcasts to services of the same name. [[Read more about it here.|Concepts-Overview#Messages]]
 
 
 ServiceDiscoveryContent message
