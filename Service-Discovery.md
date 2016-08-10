@@ -71,6 +71,8 @@ The service alias is the first part of the url and can be resolved by the WebCon
 
 URL scheme: ``http(s)://ip:port/serviceAlias/v1.0/methodName``, the version may be left out: ``http(s)://ip:port/serviceAlias/methodName``
 
+A matching version will be chosen. The developer has to make sure that all services matching the specified version have the same REST mapping - so make sure to use semantic versioning!
+
 
 Drawbacks
 ---------
