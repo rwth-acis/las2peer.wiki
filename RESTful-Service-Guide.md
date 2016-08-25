@@ -17,11 +17,11 @@ TODO: Short introduction to main REST principles:
 
 Criteria 1-12 are highly relevant while criteria 13-17 are related, but not highly relevant. 
 
-1. Availability of Formal Description. TODO: Do we have this? Can we use Swagger for this?
-2. Links in Representations. Links to other resources are navigational help and provide follow-up actions. It allows a loose coupling between client and API since the client gets an URL where he can proceed. However, this is not possible in las2peer (yet?) since the service never knows the used endpoint (WebConnector) where he actually runs, so a service can only provide a relative link. 
-3. Forms in Representations.
-4. Number of Resource Types.
-5. Versioned service endpoint. TODO: We will have an versioned service endpoint. Is this bad or not?
+1. **Availability of Formal Description.** TODO: Do we have this? Can we use Swagger for this?
+2. **Links in Representations.** Links to other resources are navigational help and provide follow-up actions. It allows a loose coupling between client and API since the client gets an URL where he can proceed. However, this is not possible in las2peer (yet?) since the service never knows the used endpoint (WebConnector) where he actually runs, so a service can only provide a relative link. 
+3. **Forms in Representations.**
+4. **Number of Resource Types.**
+5. **Versioned service endpoint.** TODO: We will have an versioned service endpoint. Is this bad or not?
 6. **Scoping Information** 
 7. **Parameter Sources**
 8. **Meaningful HTTP Status Codes.** Enhance error handling by sending reasonable HTTP status codes.
