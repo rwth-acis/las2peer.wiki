@@ -30,7 +30,7 @@ Criteria 1-12 are highly relevant while criteria 13-17 are related, but not high
 11. **Representation Formats.** Commonly used formats are XML, JSON, serialized PHP, ATOM, HTML and CSV
 12. **Representation Format Selection.** HTTP allows the user to specify the media type. Most common way is to pass the format as an argument. 
 13. **User Authentication.** HTTP provides a general mechanism, including specific authentication protocols to be used. Other standards such as the OAuth protocol have emerged.
-14. **Secure Connections**
+14. **Secure Connections.** Support SSL-secured connections.
 15. **Accessibility via other protocols.**
-16. **. Type of Registration Required.**
-17. **Parameter Sources**
+16. **Type of Registration Required.** Provide a registration method like API-Keys.
+17. **Usage Limitations.** For example allow only a certain amount of requests during a fixed time. 
