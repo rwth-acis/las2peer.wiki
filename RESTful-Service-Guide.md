@@ -28,9 +28,9 @@ Criteria 1-12 are highly relevant while criteria 13-17 are related, but not high
 9. **HTTP Methods Used.** Using just a single method can also point to an overloading of functionality.
 10. **HTTP Method Override.** Some browsers only accept only GET and POST.
 11. **Representation Formats.** Commonly used formats are XML, JSON, serialized PHP, ATOM, HTML and CSV
-12. **Representation Format Selection.**
-13. **Parameter Sources**
-14. **Parameter Sources**
-15. **Parameter Sources**
-16. **Parameter Sources**
+12. **Representation Format Selection.** HTTP allows the user to specify the media type. Most common way is to pass the format as an argument. 
+13. **User Authentication.** HTTP provides a general mechanism, including specific authentication protocols to be used. Other standards such as the OAuth protocol have emerged.
+14. **Secure Connections**
+15. **Accessibility via other protocols.**
+16. **. Type of Registration Required.**
 17. **Parameter Sources**
