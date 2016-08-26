@@ -19,11 +19,11 @@ Criteria 1-12 are highly relevant while criteria 13-17 are related, but not high
 
 1. **Availability of Formal Description.** We use Swagger for documenting APIs. However, our JAX-RS support is limited, so this can be improved.
 2. **Links in Representations.** Links to other resources are navigational help and provide follow-up actions. It allows a loose coupling between client and API since the client gets an URL where he can proceed. However, this is not possible in las2peer (yet?) since the service never knows the used endpoint (WebConnector) where he actually runs, so a service can only provide a relative link.
-3. **Forms in Representations.**
+3. **Encode IDs in URIs.** 
 4. **Number of Resource Types.**
 5. **Versioned service endpoint.** las2peer has a versioned service endpoint to choose different service versions. This is common practise to keep multiple APIs running at the same time and to not break compatibility. However, this violates the principle of resource addressability.
-6. **Scoping Information**
-7. **Parameter Sources**
+6. **Scoping Information.** Resource information should be encoded in *resource* URIs.
+7. **Parameter Sources.** Parameters should be passed in the POST/PUT body to support richer semantics. Only filters are passed as GET parameter (e.g. ``/list?orderBy=...``).
 8. **Meaningful HTTP Status Codes.** Enhance error handling by sending reasonable HTTP status codes.
 9. **HTTP Methods Used.** Using just a single method can also point to an overloading of functionality.
 10. **HTTP Method Override.** Some browsers only accept only GET and POST.
