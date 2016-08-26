@@ -24,7 +24,7 @@ las2peer had two approaches implemented (in parallel):
 
 * The WebConnector needed full knowledge of all running services to build a mapping tree of all methods available. For this, a ServiceInfoAgent was implemented managing a large Envelope containing a list of all services. This did not scale very well and was unreliable (whenever the envelope got corrupted, especially after network restarts). Also, services started at the same time lead to lost updates, some services were not available over the network.
 
-These mechanism were too simple to meet the requirements lsited above.
+These mechanism were too simple to meet the requirements listed above.
 
 
 Topics and Agent Messaging
