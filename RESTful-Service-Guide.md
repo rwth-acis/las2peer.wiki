@@ -4,8 +4,6 @@ NOTE: This is WIP, any contribution is welcome!
 
 ## Principles
 
-TODO: Short introduction to main REST principles:
-
 * Resources
 * Actions
 * Methods
