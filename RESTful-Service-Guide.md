@@ -1,14 +1,5 @@
 We had some inconsistencys and open questions related to RESTful API design, which lead to ugly request URLs. This is why we define some basic guidelines here. The interested reader may continue his studies in this [paper](http://dbis.rwth-aachen.de/cms/publications/wise12-restful) where some of these information were extracted from, and this [book](http://www.infoq.com/resource/articles/richardson-ruby-restful-ws/en/resources/04.pdf) referenced from the paper.
 
-## Principles
-
-* Resources
-* Actions
-* Methods
-* Statelessness
-* Loose coupling
-* ...
-
 ## Criteria
 
 Criteria 1-12 are highly relevant while criteria 13-17 are related, but not highly relevant.
