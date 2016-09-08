@@ -63,5 +63,4 @@ Message receiving ends after the timeout is exeeded in all cases.
 * also, each Node cleans up unlocked contexts regularly.
 
 # Distributed Storage
-
-TODO
+Freepastry provides a key value store (DHT) called Past. On top of that las2peer uses Agents to encrypt and sign arbitrary data and store them in the shared storage. Furthermore las2peer allows to overwrite entries for a given identifier, while ensuring that the latest version is always returned in a fetch operation. Read more about the shared storage system [[here|Shared-Storage]].
