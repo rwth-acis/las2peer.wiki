@@ -1,7 +1,7 @@
 # las2peer Shared Storage
 
-## Basis
-As basis for las2peer we use a peer to peer network with a distributed hash table. A distributed hash table is a key value store, which can be used to store arbitrary data. Each data is assigned with a unique ID generated from a given String identifier and inserted into the DHT.
+## Prerequisites
+As basis for las2peer we use a peer to peer network with a distributed hash table. A distributed hash table (DHT) is a key value store, which can be used to store arbitrary data. Each data is assigned with a unique ID generated from a given String identifier and inserted into the DHT. The stored entries are distributed over all nodes and each node persists the data to its hosts file system.
 
 ## las2peer Features
 On top of the basic system las2peer adds the following features:
@@ -26,7 +26,9 @@ In the fetch operation the request ID is generated from the given identifier. In
 ### Searching The Latest Version
 As mentioned before in the fetch operation it's unclear, which version number is the latest one. A node could have missed an update and therefore responds with an old version of the requested object. Additionally this object is valid in a cryptographically way, because it is just outdated but has the correct author and signature.
 
-To determine the latest version las2peer stores the metadata information with each save operation and never deletes them. This way in a fetch operation a binary search can be done with an ID generated from the given identifier and an increasing version number. First the search process looks for missing ID entries with duplicating the version number in each lookup request. If the first lookup fails, the process does a binary search in the range between the last successful lookup and the failed one. This way las2peer can find the latest version number in O(2*log2(latest version)).
+To determine the latest version las2peer stores the metadata information with each save operation and never deletes them. The small size of an metadata artifact with only a few bytes makes it possible. In a network each node usually should provide several megabytes storage space and makes million of update operation possible till the complete space is occupied with metadata information.
+
+This way a binary search can be done with an ID generated from the given identifier and an increasing version number. First the search process looks for missing ID entries with duplicating the version number in each lookup request. If the first lookup fails, the process does a binary search in the range between the last successful lookup and the failed one. This way las2peer can find the latest version number in O(2*log2(latest version)).
 
 ### Fetching The Actual Data
-All the steps described above can be executed very fast on the DHT without retrieving the actual data. After the search process, when las2peer knows about the correct version the actual data object is retrieved. The data are concatenated and deserialized into an object instance. Additionally version number, signature and author key are checked.
+The complete search process described above can be executed very fast on the DHT without retrieving the actual data. After the search process, when las2peer knows about the correct version the actual data object is retrieved. The data are concatenated and deserialized into an object instance. Additionally version number, signature and author key are checked. If one of these checks fails, las2peer queries another replication from the network. The replication factor and distribution among different nodes makes it very unlikely that no replication object is correct.
