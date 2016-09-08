@@ -9,5 +9,5 @@ Current topics: (Will be extended in future)
 * [[Concepts Overview|Concepts-Overview]]
 * [[Service Discovery|Service-Discovery]]
 * [[Class Loading|Class-Loading]]
-
 * [[RESTful Service Guide|RESTful-Service-Guide]]
+* [[Shared Storage|Shared-Storage]]
