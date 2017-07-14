@@ -1,5 +1,7 @@
 # Class Loading in las2peer
 
+**Legacy document: As of las2peer 0.7, dependencies of a service are bundled and distributed in a single jar file. A service now has a single class loader for the service and all its dependencies. Furthermore, this class loader blocks access to some classes to improve security.**
+
 ## Class loading in Java
 
 In Java, a ClassLoader is responsible for laoding classes. When a ClassLoader X loaded Class A, Class A will ever ask ClassLoader X to load classes. If ClassLoader Y loads Class A (let's call it A'), A and A' are incompatible with each other, because they were loaded using different ClassLoaders and therefore the Class' versions may be different.
