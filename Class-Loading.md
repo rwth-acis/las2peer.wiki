@@ -24,8 +24,12 @@ To load such a service bundle securely, it needs to fulfill the following requir
 * a service should not have influence on another service
 * service-to-service communication should be done via RMI calls only
 
-We distinguish between two types of classes: The first one is the platform containing Java, las2peer core and connectors, such as the WebConnector and dependencies. The platform is installed and updated manually. The platform classes need to be unique, therefore Java's default AppClassLoader is used to load platform classes.
+We distinguish between two types of classes: The first one is the platform containing Java, las2peer core and connectors, such as the WebConnector and dependencies. The platform is installed and updated manually. The platform classes need to be unique, therefore Java's default AppClassLoader is used to load platform classes. The second types are the service bundles, each loaded within its own ServiceClassLoader, which has access to all classes in the service bundle plus some platform classes.
 
+To sum up:
+* The las2peer core is loaded using the regular Java class loader.
+* To start a service, the core asks the ClassManager for the class. If the class is not instantiated yet, the Repository is asked for a service bundle, which is then loaded into a ServiceClassLoader.
+* If a service class wants to load a service, the platform class loader is first asked for the class. If the class is on a whitelist, then this class is taken. If the class is blacklisted or not available via the platform class loader, the class is loaded from the service bundle.
 
 
 # Class Loading in las2peer < 0.7

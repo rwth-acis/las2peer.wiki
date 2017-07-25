@@ -1,5 +1,3 @@
-TODO context
-
 These descriptions are additional to the technical paper which you should read first. This article should cover some implementation details to get into the code more easily.
 
 # Main Entities
