@@ -1,3 +1,5 @@
+TODO context
+
 These descriptions are additional to the technical paper which you should read first. This article should cover some implementation details to get into the code more easily.
 
 # Main Entities
@@ -16,6 +18,21 @@ A message receiver is registered on a node to receive and process incoming messa
 An agent is an acting entity in the network.
 An agent has an asymmetric key pair and is stored to the network.
 It can store content to the distributed storage. They are also a message receiver enabling agent-to-agent communication.
+
+### UserAgent
+
+An agent represting a user.
+
+### GroupAgents
+
+A group of agents: Any agent can be member of a GroupAgent and thus unlock it.
+
+### AnonymousAgent
+
+An agent representing an anonymous entity. The anonymous agent has no keypair and thus can only read unencrypted content from the content.
+
+## AgentContext
+For performing actions on a node on behalf on an agent, the node creates an AgentContext for the respective agent. The agent that is used for operations prformed thorugh an agent context is called main agent. The agent context caches for example unlocked group agent instances to avoid unlocking agents twice. The node manages a set of agent contexts and cleans them up whenever they become stale.
 
 ## Service
 Services are published by developers. A service is identified by its name and version.

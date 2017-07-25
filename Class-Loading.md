@@ -1,8 +1,4 @@
-# Class Loading in las2peer
-
-**Legacy document: As of las2peer 0.7, dependencies of a service are bundled and distributed in a single jar file. A service now has a single class loader for the service and all its dependencies. Furthermore, this class loader blocks access to some classes to improve security.**
-
-## Class loading in Java
+# Class loading in Java
 
 In Java, a ClassLoader is responsible for laoding classes. When a ClassLoader X loaded Class A, Class A will ever ask ClassLoader X to load classes. If ClassLoader Y loads Class A (let's call it A'), A and A' are incompatible with each other, because they were loaded using different ClassLoaders and therefore the Class' versions may be different.
 
@@ -12,6 +8,29 @@ For more information of Java class loading, see [1], [2], [3].
 
 Observation: Java supports only one version of a class by default which is not suitable for a dynamic peer2peer environment.
 
+
+# Class Loading in las2peer >= 0.7
+
+las2peer's goal is it to simplify service deployment by making services self-deploying and self-replicating when more capacity is needed. This means, that las2peer needs to be able to load services from the network and hot-plug those services. As services should not be trusted by default and to avoid version conflicts (i.e. same class names or libraries used of a different version), services need to be isolated from the las2peer core and other services.
+
+Our first approach was it to manage libraries (depending on other libraries) in a so called repository and see las2peer services as a library which exposes a service class. Las2peer resolved all dependencies on the fly before starting a service. It has turned out that is infeasible to manage each library itself in the network, because some questions are raised:
+* Who manages a library? Most likely, the original author may not upload his library itself to the las2peer network.
+* What about compatibility? How to ensure that the requested library version is the one that is compatible with a service?
+
+To circumvent those issues, we shifted the dependency resolution and maintaining dependencies to the build step: The developer packages all used libraries together with his service into a single jar, called a service bundle. A service bundle exposes one and only one service to the outside. When las2peer loads a service from the network, it only needs to load a sigle archive and deploy it on a node.
+
+To load such a service bundle securely, it needs to fulfill the following requirements:
+* a service should not have access to sensible information (i.e. unlocked private keys) on the node
+* a service should not have influence on another service
+* service-to-service communication should be done via RMI calls only
+
+We distinguish between two types of classes: The first one is the platform containing Java, las2peer core and connectors, such as the WebConnector and dependencies. The platform is installed and updated manually. The platform classes need to be unique, therefore Java's default AppClassLoader is used to load platform classes.
+
+
+
+# Class Loading in las2peer < 0.7
+
+**Legacy document: As of las2peer 0.7, dependencies of a service are bundled and distributed in a single jar file. A service now has a single class loader for the service and all its dependencies. Furthermore, this class loader blocks access to some classes to improve security.**
 
 ## Class loading in las2peer
 
@@ -52,13 +71,13 @@ The BundleClassManager first asks the core's ClassLoader, then it asks its Libra
 Class loading is transparent to the service developer. Core devs should be aware that the core does not have access to service classes. If the core needs to instantiate a service class, take a Class as parameter, Class.forName will throw a ClassNotFoundException.
 
 
-## Repositories
+# Repositories
 
 A Repository needs to contain all services that should be started and all of their dependencies. As mentioned above, currently only a FileSystemRepository is implemented, which loads jars from a local folder.
 
 For more information see [4].
 
-## References
+# References
 
 [1] http://docs.oracle.com/javase/7/docs/api/java/lang/ClassLoader.html
 
