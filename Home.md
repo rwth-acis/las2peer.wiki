@@ -1,10 +1,10 @@
 Welcome to the las2peer Wiki!
 
+This wiki contains documentation for core developers.  
+
 If you are interested in developing a las2peer service, please have a look at the [las2peer Template Project's Wiki Page](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki).
 
-This wiki contains documentation for core developers.
-
-Current topics: (Will be extended in future)
+Current topics:
 
 * [[Concepts Overview|Concepts-Overview]]
 * [[Service Discovery|Service-Discovery]]
