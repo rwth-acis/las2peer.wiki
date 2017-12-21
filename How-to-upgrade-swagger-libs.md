@@ -8,10 +8,23 @@ in line
 
 replace **rev="1.5.12"** with the desired new version, like **rev="2.0.0"**
 
+*Don't forget to update the classpath!*
+
 ## Swagger UI
 
-2. in **webconnector/ivy.xml**
+1. in **webconnector/ivy.xml**
 in line
-> <dependency org="org.webjars" name="swagger-ui" rev="2.2.10" /&gt;
+> <dependency org="org.webjars" name="swagger-ui" rev="3.6.1" /&gt;
 
-replace **rev="2.2.10"** with the desired new version, like **rev="3.7.0"**
+replace **rev="3.6.1"** with the desired new version, like **rev="3.7.0"**
+
+2. in **webconnector/frontend/src/view-status.html**
+check if the icon path is still valid
+
+3. in **webconnector/src/main/java/i5/las2peer/connectors/webConnector/handler/SwaggerUIHandler.java**
+in line
+> String resourceName = "/META-INF/resources/webjars/swagger-ui/3.6.1/" + filename;
+
+replace the version number with the upgraded version number.
+
+*Don't forget to update the classpath!*
