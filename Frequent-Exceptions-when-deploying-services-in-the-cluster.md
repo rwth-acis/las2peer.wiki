@@ -2,8 +2,9 @@
 
 This page contains information about frequent exceptions and how to fix them
 
-- Exception registry configuration file incomplete!
-  This problem most likely stems from the fact that you have not provided a valid registry configuration. The information which is required has the following form:
+## Exception registry configuration file incomplete!
+
+This problem most likely stems from the fact that you have not provided a valid registry configuration in your docker container. The information which is required has the following form:
 
 ```properties
 endpoint =
