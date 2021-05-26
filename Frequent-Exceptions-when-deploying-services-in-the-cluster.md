@@ -14,7 +14,7 @@ serviceRegistryAddress =
 Most namespaces provide a Config Map storing the configuration. You can provide it in your deployment file.
 
 Alternatively, the main las2peer node which is running as an ethereum node provides this configuration file, which can be accessed trough the default port ```8001```.
-So by providing the global env variable LAS2PEER_ETH_HOST hinting at the main las2peer node which is running as an ethereum and inserting this into your docker entrypoint if not already there: 
+So by providing the global env variable ```LAS2PEER_ETH_HOST``` hinting at the main las2peer node which is running as an ethereum and inserting this into your docker entrypoint if not already there: 
 ```
 ETH_PROPS_DIR=/app/las2peer/etc/
 ETH_PROPS=i5.las2peer.registry.data.RegistryConfiguration.properties
