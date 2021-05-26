@@ -11,4 +11,18 @@ userRegistryAddress =
 reputationRegistryAddress = 
 serviceRegistryAddress = 
 ```
-Most namespaces provide a Config Map storing the configuration. You can provide it in your deployment file
+Most namespaces provide a Config Map storing the configuration. You can provide it in your deployment file.
+Alternatively, the main las2peer node which is running as an ethereum node provides this configuration file, which can be accessed trough the default port ```8001```.
+So by providing the global env variable LAS2PEER_ETH_HOST hinting at the main las2peer node which is running as an ethereum and inserting this into your docker entrypoint if not already there: 
+```
+ETH_PROPS_DIR=/app/las2peer/etc/
+ETH_PROPS=i5.las2peer.registry.data.RegistryConfiguration.properties
+
+if [ -n "$LAS2PEER_ETH_HOST" ]; then
+    echo Replacing Ethereum client host in config files ...
+    ETH_HOST_SUB=$(host $LAS2PEER_ETH_HOST)
+    sed -i "s|^endpoint.*$|endpoint = http://${LAS2PEER_ETH_HOST}|" "${ETH_PROPS_DIR}${ETH_PROPS}"
+    echo done.
+fi
+```
+The configuration file can be downloaded from the node itself. Pay attention of the ETH_PROPS_DIR as it may vary depending on your Dockerfile.
