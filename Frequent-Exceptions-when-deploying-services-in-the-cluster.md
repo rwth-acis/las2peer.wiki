@@ -54,3 +54,32 @@ fi
 ```
 
 The configuration file can be downloaded from the node itself. Pay attention of the `ETH_PROPS_DIR` as it may vary depending on your Dockerfile.
+
+## Exception: i5.las2peer.security.InternalSecurityException: deserializiation problems with decryption!
+
+```
+problematic message:
+<las2peer:message>
+	<sendingNode encoding="base64">...</sendingNode>
+	<content encoding="base64">...</content>
+	<signature encoding="base64" method="SHA256withRSA">...</signature>
+</las2peer:message>
+Exception: i5.las2peer.security.InternalSecurityException: deserializiation problems with decryption!
+i5.las2peer.security.InternalSecurityException: deserializiation problems with decryption!
+	at i5.las2peer.communication.Message.open(Message.java:708)
+	at i5.las2peer.communication.Message.open(Message.java:610)
+	at i5.las2peer.security.ServiceAgentImpl.receiveMessage(ServiceAgentImpl.java:125)
+	at i5.las2peer.p2p.Node.receiveMessage(Node.java:929)
+	at i5.las2peer.p2p.pastry.NodeApplication$2.run(NodeApplication.java:485)
+	at java.base/java.lang.Thread.run(Thread.java:832)
+Caused by: i5.las2peer.serialization.SerializationException: IO problems
+	at i5.las2peer.serialization.SerializeTools.deserialize(SerializeTools.java:91)
+	at i5.las2peer.serialization.SerializeTools.deserializeBase64(SerializeTools.java:117)
+	at i5.las2peer.communication.Message.open(Message.java:701)
+	... 5 more
+Caused by: java.io.InvalidClassException: i5.las2peer.api.p2p.ServiceVersion; local class incompatible: stream classdesc serialVersionUID = {{id}}, local class serialVersionUID = 1
+	...
+```
+The origin of the issue is still unknown.
+
+To fix it try to update to the latest las2peer core version (right now 1.1.2)
