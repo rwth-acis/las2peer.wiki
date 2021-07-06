@@ -83,3 +83,5 @@ Caused by: java.io.InvalidClassException: i5.las2peer.api.p2p.ServiceVersion; lo
 The origin of the issue is still unknown.
 
 To fix it try to update to the latest las2peer core version (right now 1.1.2)
+
+Also, note that the `lib` folder might contain an old las2peer bundle. Make sure to delete that one also when building the docker container locally
