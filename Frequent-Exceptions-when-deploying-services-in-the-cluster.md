@@ -85,3 +85,67 @@ The origin of the issue is still unknown.
 To fix it try to update to the latest las2peer core version (right now 1.1.2)
 
 Also, note that the `lib` folder might contain an old las2peer bundle. Make sure to delete that one also when building the docker container locally
+
+# Starting Service failed
+
+This problem mostly occurs when the service had been published before and the node tries to recover the information by fetching the related (so-called) envelopes from another node which is responsible for that part of the DHT.
+It can occur that the lookup fails, which means that the service also can't start.
+
+## Reason
+
+The reason for this error is not yet known. The error might happen if some nodes in the network are not running, which are responsible for the part of the storage space, where the envelope resides.
+Information about where this envelope lies is stored in a metadata envelope.
+We are not aware of a way to read the content of this envelope to determine where the missing envelope is stored. So we just delete the metadata envelope, which will result in new envelopes being created on the next service start.
+It might be also be that some deployments are configured wrong. For example if they don't have a persistent volume claim or the claim is configured wrong. In that case all data which the node stores will be gone if the pod shuts down or is restarted.
+
+## Fix: deleting the envelope
+
+The services in the cluster all share a node storage that is residing in a persistent volume per namespace. Thus you can look for the metadata in any container that is running (even on the one which is failing to start).
+
+1. Open a shell in the container of the service that is failing to start.
+2. Run `cat log/las2peer.log.0`
+3. Find the line where the service start fails.
+4. Slightly above it will be a line like the following
+
+   ```sh
+   FINE i5.las2peer.persistency.SharedStorage: Fetching part (0) of envelope 'agent-<some_id>' with id <ENVELOPE_ID>
+   ```
+
+5. Copy the ENVELOPE_ID, but remove the first 4 characters (Those are part of the directory structure and not contained in the filename which we are looking for)
+We call this `FILENAME` from now on. Save the following command somewhere for later:
+
+   ```sh
+   find ./node-storage/ -name *<FILENAME>* -delete
+   ```
+
+   Don't forget to replace ``<FILENAME>`` with your value. This command looks up all files in the node-storage directory that contain `FILENAME` and delete them.
+6. Now open a shell in any container that has a node that is connected to the las2peer network. Run the command that you saved in that container. (Make sure that you are in the `/src` directory. You should be in it by default after opening a shell there.)
+This might take a while depending on the size of the node storage.
+
+Repeat the last step for all namespaces that contain nodes which are connected to your las2peer network.
+
+## Check the deployment files
+
+A correct deployment **contains** the following:
+
+```yml
+spec:
+  ...
+  template:
+    spec:
+      volumes:
+        - name: las2peer-nodestorage-persistent
+          persistentVolumeClaim:
+            claimName: las2peer-nodestorage-pv-claim
+        ...    
+      containers:
+        - name: name-of-your-las2peer-service
+          ...
+          volumeMounts:
+            - name: las2peer-nodestorage-persistent
+              mountPath: /src/node-storage
+          ...
+```
+
+It might also be that the ``NODE_ID_SEED`` environment variable is not set. In this case a random value is selected on each restart which also means that the past storage is lost. This value should be set to something static and unique. We recommend using the same number as the `PORT` of your service since it will be unique
+in the network.
