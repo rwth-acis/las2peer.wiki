@@ -103,7 +103,7 @@ It might be also be that some deployments are configured wrong. For example if t
 
 The services in the cluster all share a node storage that is residing in a persistent volume per namespace. Thus you can look for the metadata in any container that is running (even on the one which is failing to start).
 
-1. Open a shell in the container of the service that is failing to start.
+1. Open a shell in the container of the service that is failing to start. (Make sure that you are in the `/src` directory. You should be in it by default after opening a shell there.)
 2. Run `cat log/las2peer.log.0`
 3. Find the line where the service start fails.
 4. Slightly above it will be a line like the following
@@ -122,7 +122,7 @@ We call this `FILENAME` from now on. Save the following command somewhere for la
    Don't forget to replace ``<FILENAME>`` with your value. This command looks up all files in the node-storage directory that contain `FILENAME` and delete them.
 
    **Important:** the command will delete all files matching `FILENAME`. So make sure to select the right one. you cant also remove the delete flag to only list all files.
-6. Now open a shell in any container that has a node that is connected to the las2peer network. Run the command that you saved in that container. (Make sure that you are in the `/src` directory. You should be in it by default after opening a shell there.)
+6. Now open a shell in any container that has a node that is connected to the las2peer network. Run the command that you saved in that container.
 This might take a while depending on the size of the node storage.
 
 Repeat the last step for all namespaces that contain nodes which are connected to your las2peer network.
