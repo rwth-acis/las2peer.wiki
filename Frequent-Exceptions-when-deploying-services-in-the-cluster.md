@@ -116,10 +116,12 @@ The services in the cluster all share a node storage that is residing in a persi
 We call this `FILENAME` from now on. Save the following command somewhere for later:
 
    ```sh
-   find ./node-storage/ -name *<FILENAME>* -delete
+   find /src/node-storage/ -name *<FILENAME> -delete
    ```
 
    Don't forget to replace ``<FILENAME>`` with your value. This command looks up all files in the node-storage directory that contain `FILENAME` and delete them.
+
+   **Important:** the command will delete all files matching `FILENAME`. So make sure to select the right one. you cant also remove the delete flag to only list all files.
 6. Now open a shell in any container that has a node that is connected to the las2peer network. Run the command that you saved in that container. (Make sure that you are in the `/src` directory. You should be in it by default after opening a shell there.)
 This might take a while depending on the size of the node storage.
 
